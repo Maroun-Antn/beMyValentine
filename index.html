@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Will You Be My Valentine? 💕</title>
+    <title>Pamela, Will You Be My Valentine? 💕</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Pacifico&family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
@@ -260,6 +260,44 @@
             40% { transform: scale(1); }
         }
 
+        .dear-name {
+            font-family: 'Pacifico', cursive;
+            font-size: 2em;
+            color: white;
+            text-shadow: 2px 2px 10px rgba(0, 0, 0, 0.3);
+            margin-bottom: 10px;
+            animation: gentleFloat 3s ease-in-out infinite;
+        }
+
+        @keyframes gentleFloat {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-5px); }
+        }
+
+        .from-name {
+            font-family: 'Pacifico', cursive;
+            font-size: 1.5em;
+            color: rgba(255, 255, 255, 0.9);
+            text-shadow: 1px 1px 5px rgba(0, 0, 0, 0.3);
+            margin-top: 30px;
+        }
+
+        .names-container {
+            font-family: 'Pacifico', cursive;
+            font-size: 2em;
+            color: white;
+            text-shadow: 2px 2px 10px rgba(0, 0, 0, 0.3);
+            margin-top: 20px;
+            opacity: 0.95;
+        }
+
+        .names-container .heart-between {
+            color: #ff6b9d;
+            font-size: 1.2em;
+            margin: 0 15px;
+            animation: heartBeat 1.5s ease-in-out infinite;
+        }
+
         .sparkle {
             position: fixed;
             pointer-events: none;
@@ -303,19 +341,26 @@
     
     <div class="container">
         <div id="questionSection">
+            <div class="dear-name">Dear Pamela,</div>
             <div class="emoji">💝</div>
             <h1>Will You Be My Valentine?</h1>
             <div class="buttons-container" id="buttonsContainer">
                 <button id="yesBtn">Yes! 💕</button>
                 <button id="noBtn">No</button>
             </div>
+            <div class="from-name">~ Maroun</div>
         </div>
         
         <div class="success-message" id="successMessage">
             <div class="emoji">🎉</div>
             <h2>I Knew You Would Say Yes!</h2>
             <div class="hearts">💖 💕 💗 💓 💝</div>
-            <p>Happy Valentine's Day! 🌹</p>
+            <div class="names-container">
+                <span>Maroun</span>
+                <span class="heart-between">❤️</span>
+                <span>Pamela</span>
+            </div>
+            <p style="margin-top: 25px;">Happy Valentine's Day! 🌹</p>
         </div>
     </div>
 
