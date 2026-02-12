@@ -208,6 +208,7 @@
 
         #noBtn.escaping {
             transition: none !important;
+            cursor: not-allowed;
         }
 
         .success-message {
@@ -432,6 +433,12 @@
         let noBtnSize = 1;
 
         noBtn.addEventListener('click', function(e) {
+            // Prevent clicking when button is in escape mode
+            if (isEscaping) {
+                e.preventDefault();
+                return false;
+            }
+            
             noClickCount++;
             
             // Create mini sparkle effect on click
@@ -458,6 +465,11 @@
                 if (noClickCount === maxShrinkClicks) {
                     isEscaping = true;
                     noBtn.classList.add('escaping');
+                    noBtn.style.pointerEvents = 'none'; // Disable clicking
+                    // Re-enable pointer events for hover detection
+                    setTimeout(() => {
+                        noBtn.style.pointerEvents = 'auto';
+                    }, 100);
                 }
             }
         });
@@ -466,6 +478,25 @@
         noBtn.addEventListener('mouseenter', function() {
             if (isEscaping) {
                 escapeButton();
+            }
+        });
+
+        // Track mouse movement to make button escape when mouse gets close
+        document.addEventListener('mousemove', function(e) {
+            if (isEscaping) {
+                const btnRect = noBtn.getBoundingClientRect();
+                const btnCenterX = btnRect.left + btnRect.width / 2;
+                const btnCenterY = btnRect.top + btnRect.height / 2;
+                
+                const distance = Math.sqrt(
+                    Math.pow(e.clientX - btnCenterX, 2) + 
+                    Math.pow(e.clientY - btnCenterY, 2)
+                );
+                
+                // If mouse is within 100px of button center, make it escape
+                if (distance < 100) {
+                    escapeButton();
+                }
             }
         });
 
